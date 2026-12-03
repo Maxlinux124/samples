@@ -25,11 +25,11 @@
 
    THE NO-JAVASCRIPT CONTRACT  (important)
      .page-loader is display:none by DEFAULT. It is only ever
-     painted when a 4-line inline script has added the .js class
+     painted when the inline bootstrap has added the .js class
      to <html>. Consequences:
        * JS disabled        -> overlay never paints, page shows.
-       * page-loader.js 404 -> the inline script still removes the
-         overlay after 15s, so the page can never be locked.
+       * page-loader.js fails -> the inline fallback fades and removes
+         the overlay within 2.5s, so the page can never stay locked.
        * JS enabled         -> the class is added during the same
          parse pass, BEFORE the overlay element is reached, so
          there is no flash of uncovered page.
@@ -61,13 +61,9 @@
     justify-content: center;
 
     /*
-     * inset:0 with auto width/height instead of 100vw/100vh.
-     * 100vw includes the classic scrollbar gutter and is a
-     * common cause of a horizontal scrollbar appearing on an
-     * otherwise overflow-free page.
+     * Let inset:0 size the fixed layer to the viewport. Explicit
+     * viewport heights can be stale while mobile browser chrome moves.
      */
-    width: 100%;
-    height: 100%;
     overflow: hidden;
     overscroll-behavior: none;
 

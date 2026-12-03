@@ -1,7 +1,7 @@
 <header class="site-header">
     <nav class="site-nav" aria-label="Primary navigation">
         <a class="site-nav__brand" href="index.php" aria-label="Max Digital Marketing home">
-            <img src="asset/logo.png" alt="Max Digital Marketing">
+            <span>Max Digital Marketing</span>
         </a>
         <ul class="site-nav__list">
             <li><a href="about.php">About</a></li>

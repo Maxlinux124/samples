@@ -46,7 +46,6 @@ html {
 }
 
 body {
-    min-width: 20rem;
     margin: 0;
     background: var(--color-background);
     color: var(--color-text);
@@ -138,8 +137,6 @@ select:focus-visible {
 .brain-visual-layer {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100vh;
     z-index: 1;
     pointer-events: none;
     overflow: hidden;

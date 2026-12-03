@@ -6,32 +6,22 @@
    library, no build step.
 
    WHAT IT DOES
-     1. advances a progress value from REAL load milestones
-        (DOM parsed, then window load);
+     1. advances a progress value from real milestones
+        (DOM parsed, then the document is ready);
      2. keeps the overlay up for a short, fixed MINIMUM so a
         fast load still reads as intentional rather than a flash;
      3. fades the overlay away and removes it from the DOM.
 
    THE "DON'T DELAY THE USER" RULE
-     The minimum is a FLOOR, never an addition. The overlay is
-     released at:
-         max(readyMoment, minimumDisplay)
-     So a page that takes 4s to arrive shows the overlay for
-     4s — not 4s + 700ms. Only a page that is ready almost
-     immediately is held for the extra moment, which is exactly
-     the case where the motion is what sells the page.
-
-   THE "DON'T SHOW A BROKEN PAGE" RULE
-     Release is triggered by window 'load', NOT
-     DOMContentLoaded. That deliberately waits for images,
-     stylesheets and fonts, so on a slow connection the user
-     keeps watching the branded overlay instead of being shown
-     a half-styled page. A 12s failsafe guarantees the overlay
-     can never trap anyone if an asset hangs.
+     The minimum display is a floor, not an addition. Normally,
+     the overlay leaves at max(readyMoment, minimumDisplay) after
+     DOMContentLoaded; it does not wait for window 'load' or images.
+     A 1.8-second controller failsafe and independent 2.45-second
+     inline hard stop prevent stalled scripts from trapping users.
 
    HONEST PROGRESS
      The percentage is driven by actual milestones, not a
-     random ticker. Before the window 'load' event the value
+     random ticker. Before the release event the value
      asymptotically approaches (but never reaches) 90%, so a
      slow connection shows movement without ever lying about
      completion. 100% is shown only at the moment of release.
@@ -63,8 +53,8 @@
     /* A floor, not a delay. See the header note. */
     var MINIMUM_DISPLAY = reducedMotion ? 240 : 700;
 
-    /* Backstop so one hanging asset can never lock the page. */
-    var FAILSAFE_MS = 12000;
+    /* Controller backstop, ahead of the independent hard stop. */
+    var FAILSAFE_MS = 1800;
 
     var startedAt = Date.now();
     var released = false;
@@ -148,7 +138,7 @@
         }
 
         loader.addEventListener('transitionend', finish, { once: true });
-        window.setTimeout(finish, reducedMotion ? 260 : 900);
+        window.setTimeout(finish, reducedMotion ? 260 : 700);
     }
 
     function release() {
@@ -218,12 +208,12 @@
     });
 
     /*
-     * Milestone 2 and the real release signal — every image,
-     * stylesheet and font has arrived.
+     * Release when the document is parsed; non-critical image
+     * loading must not hold the user behind the overlay.
      */
-    window.addEventListener('load', release);
+    document.addEventListener('DOMContentLoaded', release);
 
-    /* Backstop for a hung third-party asset. */
+    /* Backstop if a deferred script delays DOMContentLoaded. */
     window.setTimeout(release, FAILSAFE_MS);
 
     startCreep();

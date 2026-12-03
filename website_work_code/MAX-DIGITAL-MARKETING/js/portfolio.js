@@ -273,6 +273,22 @@
         stage.style.setProperty('--pf-mouse-y', parallaxY.toFixed(2) + 'px');
 
         universe.style.setProperty('--pf-world-y', worldY.toFixed(2) + 'deg');
+        universe.style.setProperty('--pf-world-x', worldX.toFixed(2) + 'deg');
+
+        writeField();
+
+        settled = !busy && !dragging;
+
+        if (busy || dragging) {
+            frameId = window.requestAnimationFrame(frame);
+        }
+    }
+
+    function run() {
+        if (!frameId) {
+            frameId = window.requestAnimationFrame(frame);
+        }
+    }
 
     /* ---------------------------------------------------------
        DRAG ??,???? rotates the WORLD
@@ -391,6 +407,24 @@
         fieldX = -9999;
         fieldY = -9999;
         parallaxTX = 0;
+        parallaxTY = 0;
+
+        run();
+    });
+
+    /* ---------------------------------------------------------
+       CLICK GUARD
+       A panel link is a real <a>. If the user dragged to rotate
+       the world, the pointerup ending that drag must not also
+       navigate, so a completed drag cancels the click.
+       --------------------------------------------------------- */
+
+    stage.addEventListener('click', (event) => {
+        if (Date.now() < suppressClickUntil) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    }, true);
 
     /* ---------------------------------------------------------
        ENTRY ??,???? one slow camera settle
@@ -523,41 +557,4 @@
         run();
     }, { passive: true });
 })();
-
-        parallaxTY = 0;
-
-        run();
-    });
-
-    /* ---------------------------------------------------------
-       CLICK GUARD
-       A panel link is a real <a>. If the user dragged to rotate
-       the world, the pointerup ending that drag must not also
-       navigate, so a completed drag cancels the click.
-       --------------------------------------------------------- */
-
-    stage.addEventListener('click', (event) => {
-        if (Date.now() < suppressClickUntil) {
-            event.preventDefault();
-            event.stopPropagation();
-        }
-    }, true);
-
-        universe.style.setProperty('--pf-world-x', worldX.toFixed(2) + 'deg');
-
-        writeField();
-
-        settled = !busy && !dragging;
-
-        if (busy || dragging) {
-            frameId = window.requestAnimationFrame(frame);
-        }
-    }
-
-    function run() {
-        if (!frameId) {
-            frameId = window.requestAnimationFrame(frame);
-        }
-    }
-
 

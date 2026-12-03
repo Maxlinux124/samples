@@ -134,16 +134,17 @@ require_once __DIR__ . '/includes/edge-nav.php';
      LOADING OVERLAY
      ---------------------------------------------------------
      A sibling of <main>, not a section. It owns no page content
-     and is removed from the DOM by js/page-loader.js once the
-     page has genuinely finished loading.
+     and is normally removed by js/page-loader.js after the DOM
+     is ready. An independent inline fallback fades it at 1.8s
+     and removes it by 2.5s if the controller does not run.
 
      BRAND ASSET NOTE — PLEASE READ
        There is currently NO valid Max Digital Marketing logo in
        this project. Every image in asset/ (logo.jpg, logo2.png,
        logo2 (2).png, max.png) is a different company's artwork
        reading "MAX linux", and it carries purple, which is not
-       in the project palette. The navbar also points at
-       asset/logo.png, which does not exist at all.
+       in the project palette. Older navbar markup also pointed
+       at a missing asset/logo.png; the current navbar uses text.
 
        Rather than ship the wrong brand, the lockup below is
        typographic and built from the existing SITE_NAME and
@@ -165,17 +166,23 @@ require_once __DIR__ . '/includes/edge-nav.php';
      *
      *   2. If JavaScript is unavailable, ".js" is never added, so
      *      the overlay is never painted at all and the page shows
-     *      normally. Same result if js/page-loader.js 404s, which
-     *      is why the failsafe below exists: the page can never be
-     *      left permanently covered.
+     *      normally. If js/page-loader.js fails, the independent
+     *      fallback fades the overlay at 1.8s and removes it by 2.5s.
      */
-    (function (d) {
+    (function (d, w) {
         d.documentElement.classList.add('js');
-        window.setTimeout(function () {
+
+        w.setTimeout(function () {
+            var l = d.getElementById('pageLoader');
+            if (l) { l.classList.add('is-leaving'); }
+        }, 1800);
+
+        w.setTimeout(function () {
             var l = d.getElementById('pageLoader');
             if (l && l.parentNode) { l.parentNode.removeChild(l); }
-        }, 15000);
-    }(document));
+            d.documentElement.classList.remove('js-page-loader-lock');
+        }, 2450);
+    }(document, window));
 </script>
 
 <div class="page-loader" id="pageLoader" role="status" aria-live="polite">
@@ -488,7 +495,6 @@ require_once __DIR__ . '/includes/edge-nav.php';
 <script src="js/brain.js" defer></script>
 <script src="js/service-panel.js" defer></script>
 <script src="js/service-carousel.js" defer></script>
-<script src="js/portfolio.js" defer></script>
 <script src="js/drag-cards.js" defer></script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

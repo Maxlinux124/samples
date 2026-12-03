@@ -288,6 +288,7 @@
     height: 100%;
     /* Fallback for very short viewports (landscape phones). */
     max-height: 100vh;
+    max-height: 100dvh;
 
     /* THE ONLY BLUR IN THE COMPONENT.
        One backdrop-filter on one element. The panel surface is a
@@ -794,7 +795,7 @@
 .edge-nav__account, .edge-nav__scrim, .edge-nav__social, .edge-nav__brand { display: none; }
 .edge-nav__strip { top: calc(50% - 14.75rem); left: var(--edge-nav-rail-offset); z-index: 8004; width: var(--edge-nav-rail-w); height: 3.625rem; padding: 0; border: 1px solid var(--edge-nav-line); border-radius: .75rem; background: rgb(7 15 29 / 76%); box-shadow: inset 0 1px 0 var(--edge-nav-highlight), 0 0 1.75rem var(--edge-nav-glow), 0 .75rem 2rem rgb(0 0 0 / 30%); transform: none; }
 .edge-nav__strip-label { display: none; }
-.edge-nav__panel, .edge-nav[data-edge-nav-state='closed'] .edge-nav__panel { top: calc(50% - 11.5rem); bottom: auto; left: var(--edge-nav-rail-offset); z-index: 8003; width: var(--edge-nav-rail-w); height: 24.5rem; max-height: calc(100vh - 2rem); overflow-x: hidden; overflow-y: auto; visibility: visible; opacity: 1; transform: none; border: 1px solid var(--edge-nav-line); border-radius: .875rem; background: rgb(7 15 29 / 72%); box-shadow: inset 0 1px 0 var(--edge-nav-highlight), 0 0 2rem var(--edge-nav-glow), 0 1rem 2.5rem rgb(0 0 0 / 30%); transition: width var(--edge-nav-dur) var(--edge-nav-ease), background-color var(--edge-nav-dur) var(--edge-nav-ease), box-shadow var(--edge-nav-dur) var(--edge-nav-ease); }
+.edge-nav__panel, .edge-nav[data-edge-nav-state='closed'] .edge-nav__panel { top: calc(50% - 11.5rem); bottom: auto; left: var(--edge-nav-rail-offset); z-index: 8003; width: var(--edge-nav-rail-w); height: 24.5rem; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-x: hidden; overflow-y: auto; visibility: visible; opacity: 1; transform: none; border: 1px solid var(--edge-nav-line); border-radius: .875rem; background: rgb(7 15 29 / 72%); box-shadow: inset 0 1px 0 var(--edge-nav-highlight), 0 0 2rem var(--edge-nav-glow), 0 1rem 2.5rem rgb(0 0 0 / 30%); transition: width var(--edge-nav-dur) var(--edge-nav-ease), background-color var(--edge-nav-dur) var(--edge-nav-ease), box-shadow var(--edge-nav-dur) var(--edge-nav-ease); }
 .edge-nav[data-edge-nav-state='open'] .edge-nav__panel { width: var(--edge-nav-w); opacity: 1; transform: none; background: rgb(7 15 29 / 86%); will-change: width; }
 .edge-nav__inner { gap: .35rem; min-width: var(--edge-nav-w); padding: .5rem; }
 .edge-nav__head { justify-content: flex-start; height: 2.75rem; padding: 0; border: 0; }

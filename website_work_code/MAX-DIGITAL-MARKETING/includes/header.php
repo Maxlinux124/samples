@@ -32,7 +32,6 @@ function escapeHtml(string $value): string
     <meta property="og:title" content="<?= escapeHtml($pageTitle) ?>">
     <meta property="og:description" content="<?= escapeHtml($pageDescription) ?>">
     <meta property="og:url" content="<?= escapeHtml($pageCanonical) ?>">
-    <meta property="og:image" content="<?= escapeHtml(SITE_URL) ?>assets/images/og-placeholder.jpg">
     <title><?= escapeHtml($pageTitle) ?></title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/hero.css">
