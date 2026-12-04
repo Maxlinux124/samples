@@ -1,0 +1,16 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(?:app|config|database|docs|resources|routes|storage)(?:/|$) - [F,L,NC]
+    RewriteRule ^README\.md$ - [F,L,NC]
+    RewriteRule (^|/)\. - [F,L]
+
+    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ public/index.php [QSA,L]
+</IfModule>

@@ -1,0 +1,123 @@
+:root {
+    --admin-ink: #171715;
+    --admin-paper: #f7f6f2;
+    --admin-white: #fff;
+    --admin-muted: #777771;
+    --admin-line: #d9d8d1;
+    --admin-error: #a42d24;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--admin-paper); color: var(--admin-ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+button, input { font: inherit; }
+a { color: inherit; text-decoration: none; }
+
+.admin-login-shell {
+    min-height: 100vh;
+    padding: 2rem;
+    background:
+        linear-gradient(rgba(23,23,21,.94), rgba(23,23,21,.94)),
+        repeating-linear-gradient(90deg, transparent 0 4rem, rgba(255,255,255,.05) 4rem 4.05rem);
+    color: var(--admin-white);
+}
+
+.admin-wordmark {
+    display: inline-block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.admin-wordmark span { color: #9c9a92; }
+
+.admin-login-card {
+    width: min(28rem, 100%);
+    margin: 14vh auto 0;
+    padding: 2.5rem;
+    border: 1px solid #3b3b37;
+    border-radius: 0.25rem 3rem 0.25rem 0.25rem;
+}
+
+.admin-kicker {
+    margin: 0 0 1rem;
+    color: var(--admin-muted);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+.admin-login-card h1 {
+    margin: 0 0 2rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 4.5rem;
+    font-weight: 400;
+}
+
+.admin-error { color: #ffada5; font-size: 0.78rem; }
+
+.admin-form { display: grid; gap: 1.2rem; }
+.admin-form label { display: grid; gap: 0.5rem; font-size: 0.72rem; font-weight: 700; }
+.admin-form input {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid #77756f;
+    background: transparent;
+    padding: 0.8rem 0;
+    color: var(--admin-white);
+}
+.admin-form button {
+    min-height: 3.25rem;
+    margin-top: 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--admin-white);
+    color: var(--admin-ink);
+    font-weight: 700;
+}
+
+.admin-main {
+    display: grid;
+    grid-template-columns: 14.5rem 1fr;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.25rem;
+    background: var(--admin-ink);
+    color: var(--admin-white);
+}
+
+.admin-sidebar nav { display: grid; gap: 0.25rem; margin-top: 4rem; }
+.admin-sidebar nav a { padding: 0.75rem 0.8rem; border-radius: 0.25rem; color: #bbb9b1; font-size: 0.78rem; }
+.admin-sidebar nav a.is-active { background: #30302d; color: var(--admin-white); }
+.admin-sidebar form { margin-top: auto; }
+.admin-sidebar form button { border: 0; background: transparent; color: #bbb9b1; cursor: pointer; }
+
+.admin-content { min-width: 0; padding: 3rem clamp(1.25rem, 4vw, 4rem); }
+.admin-page-header { display: flex; justify-content: space-between; margin-bottom: 2.5rem; }
+.admin-page-header h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.2rem, 6vw, 5.5rem); font-weight: 400; }
+.admin-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.admin-stat-grid article { min-height: 10rem; padding: 1.5rem; border: 1px solid var(--admin-line); border-radius: 0.25rem 2rem 0.25rem 0.25rem; background: var(--admin-white); }
+.admin-stat-grid p { color: var(--admin-muted); font-size: 0.72rem; }
+.admin-stat-grid strong { display: block; margin-top: 2.2rem; font-family: Georgia, "Times New Roman", serif; font-size: 3.2rem; font-weight: 400; }
+.admin-panel { margin-top: 1rem; padding: 1.5rem; border: 1px solid var(--admin-line); background: var(--admin-white); }
+.admin-panel-heading { display: flex; justify-content: space-between; align-items: center; }
+.admin-panel-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 400; }
+.admin-panel-heading a { font-size: 0.72rem; font-weight: 700; }
+.admin-empty { color: var(--admin-muted); padding-block: 2rem; }
+.admin-table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+th, td { padding: 0.85rem 0.65rem; border-bottom: 1px solid var(--admin-line); text-align: left; white-space: nowrap; }
+th { color: var(--admin-muted); font-size: 0.58rem; text-transform: uppercase; }
+
+@media (max-width: 760px) {
+    .admin-main { grid-template-columns: 1fr; }
+    .admin-sidebar { position: relative; }
+    .admin-sidebar nav { grid-template-columns: repeat(3, 1fr); margin-top: 2rem; }
+    .admin-sidebar nav a { padding-inline: 0.4rem; }
+    .admin-sidebar form { position: absolute; top: 1.5rem; right: 1.25rem; }
+    .admin-stat-grid { grid-template-columns: 1fr; }
+}
